@@ -3,7 +3,7 @@
 A skill for Claude Code that turns a request in everyday words into a precise GitHub issue, and creates it.
 
 - Rewrites the request with the correct terms, using the names your project already uses
-- Asks only when the request could mean different things, in plain language
+- Asks about every ambiguity, in plain language, before creating anything ambiguous
 - Doesn't teach vocabulary, add scope or change code
 
 ## Example

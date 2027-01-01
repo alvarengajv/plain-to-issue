@@ -1,6 +1,6 @@
 ---
 name: plain-to-issue
-description: Turns a request described in everyday, non-technical words into a precise GitHub issue and creates it. Rewrites the request with the correct terms, asks only when it could mean different things, and does not teach vocabulary or implement anything. Use when the user describes a bug, change or idea loosely and wants it as a ticket or issue ("open an issue for this", "cria uma issue", "monta um ticket", "abre um chamado pro GitHub"), or invokes plain-to-issue.
+description: Turns a request described in everyday, non-technical words into a precise GitHub issue and creates it. Rewrites the request with the correct terms, asks the user about every ambiguity before creating it, and does not teach vocabulary or implement anything. Use when the user describes a bug, change or idea loosely and wants it as a ticket or issue ("open an issue for this", "cria uma issue", "monta um ticket", "abre um chamado pro GitHub"), or invokes plain-to-issue.
 ---
 
 # Plain to issue
@@ -23,16 +23,23 @@ Then check:
 - **Issue templates** in `.github/`, and existing labels.
 - **A few recent issues**, for conventions to follow: language, sections, title prefixes or numbering.
 
-## 2. Ask only if it is ambiguous
+## 2. Remove every ambiguity
 
-It is ambiguous when two readings would lead to **different work** and neither the code nor the conversation settles it. "The list is slow" could be a slow request or choppy scrolling, so ask. Which file it lives in is not ambiguous, so look.
+**Never create an issue that still has an ambiguity the user could settle.** Ask first.
+
+It is ambiguous when two readings would give a **different result for whoever uses the product**, and neither the code nor the conversation settles it. Check both:
+
+- **The request itself.** "The list is slow" could be a slow request or choppy scrolling.
+- **Its edges.** Go through the acceptance criteria you would write. If you would have to guess one, or leave it as an open point, that is a question. "Undo the points when I uncheck a task": the bonus points too?
+
+How to ask:
 
 - Ask in the user's language and in everyday words. Describe what they would see in each case, not the technical names: "Does it take long to appear, or does it appear and then stutter when you scroll?"
-- Ask everything at once, three questions at most, the ones that change the work most.
-- Don't create the ambiguous issue until they answer. If they also asked for something separate that is clear, create that one now.
-- If they don't know, write the open point in the issue instead of choosing for them.
+- Ask everything you can at once, most important first. After the answer, check again, and ask again if something is still ambiguous or the answer raised a new doubt.
+- Don't choose for them, and don't create the issue with your assumption noted in it. Only when they say they don't know, or tell you to go ahead anyway, write it under "Open points".
+- If they also asked for something separate that is clear, create that one now.
 
-If nothing is ambiguous, don't ask. Go on.
+Don't ask what you can find out by looking, such as which file it lives in, or what is the developer's call, such as how to store the data. If nothing is ambiguous, don't ask. Go on.
 
 ## 3. Write the issue
 
@@ -63,4 +70,4 @@ gh issue create --repo OWNER/REPO --title "..." --body-file FILE
 - If the user gave a screenshot and it can't be attached, describe what it shows and tell them to add it on the issue page.
 - If `gh` is missing, signed out or refused, give the finished title and body, ready to paste, and say that the issue was not created.
 
-Reply with the link, the title and one everyday sentence saying what the issue asks for, so the user can tell whether they were understood. Mention anything left open.
+Reply with the link, the title and one everyday sentence saying what the issue asks for, so the user can tell whether they were understood. Mention any open point they chose to leave.
