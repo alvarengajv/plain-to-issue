@@ -1,0 +1,66 @@
+---
+name: plain-to-issue
+description: Turns a request described in everyday, non-technical words into a precise GitHub issue and creates it. Rewrites the request with the correct terms, asks only when it could mean different things, and does not teach vocabulary or implement anything. Use when the user describes a bug, change or idea loosely and wants it as a ticket or issue ("open an issue for this", "cria uma issue", "monta um ticket", "abre um chamado pro GitHub"), or invokes plain-to-issue.
+---
+
+# Plain to issue
+
+Take what the user said in their own words and file the GitHub issue an experienced developer on that project would have written.
+
+- **Rewrite, don't teach.** No glossary, no "this is called X". The right terms just appear in the issue.
+- **Same request, better words.** Don't add features, requirements or a solution the user didn't ask for.
+- **File it, don't build it.** Change no code.
+
+## 1. Find what they are talking about
+
+Use the repository the user named, or the one in the current folder. If there is neither, ask which.
+
+Search the code for the screen, button or behavior described. Use the project's own name for it: if the code and the interface say "Workspace", the issue says "Workspace", even if the user said "the group area". Use a general technical term only where the project has no name for the thing.
+
+Then check:
+
+- **Open issues**, for one that already covers this. If there is one, show it and ask whether to comment there or file a new one.
+- **Issue templates** in `.github/`, and existing labels.
+- **A few recent issues**, for conventions to follow: language, sections, title prefixes or numbering.
+
+## 2. Ask only if it is ambiguous
+
+It is ambiguous when two readings would lead to **different work** and neither the code nor the conversation settles it. "The list is slow" could be a slow request or choppy scrolling, so ask. Which file it lives in is not ambiguous, so look.
+
+- Ask in the user's language and in everyday words. Describe what they would see in each case, not the technical names: "Does it take long to appear, or does it appear and then stutter when you scroll?"
+- Ask everything at once, three questions at most, the ones that change the work most.
+- Don't create the ambiguous issue until they answer. If they also asked for something separate that is clear, create that one now.
+- If they don't know, write the open point in the issue instead of choosing for them.
+
+If nothing is ambiguous, don't ask. Go on.
+
+## 3. Write the issue
+
+Follow the repository's template if it has one. Otherwise use only the sections that have real content:
+
+**Bug:** what happens, what should happen, steps to reproduce.
+**Change or feature:** what is needed and why, current behavior, expected behavior.
+**Both:** acceptance criteria, as a short checklist of results someone can observe.
+
+- **Title:** the specific problem or outcome, in under about 70 characters. "Cart total ignores coupon after quantity change", not "Fix cart".
+- **Language:** the one used in the repository's issues. If there are none, the user's.
+- **Facts only.** Don't invent steps, numbers, causes, devices or a reason. Leave out a section rather than fill it with guesses. Keep what the user reported apart from what you confirmed in the code, and link the relevant files if you found them.
+- **Original request:** end with the user's own words, quoted, so a wrong rewrite can be spotted. Remove passwords, tokens, personal data and customer names, here and everywhere else in the issue.
+- **One issue per piece of work.** If the user described things that can be done and closed separately, file one for each.
+
+## 4. Create it
+
+Asking for the issue is the go-ahead, so create it without asking for another confirmation. Show the text and wait first only if the user asked for a draft, or if the repository belongs to someone outside their account or organization.
+
+Write the body to a temporary file outside the repository, so quotes and backticks survive the shell:
+
+```
+gh issue create --repo OWNER/REPO --title "..." --body-file FILE
+```
+
+- Add only labels that already exist and clearly fit. Don't set assignees, milestones or projects unless asked.
+- Put any `@name` in backticks, unless the user wants that person notified.
+- If the user gave a screenshot and it can't be attached, describe what it shows and tell them to add it on the issue page.
+- If `gh` is missing, signed out or refused, give the finished title and body, ready to paste, and say that the issue was not created.
+
+Reply with the link, the title and one everyday sentence saying what the issue asks for, so the user can tell whether they were understood. Mention anything left open.
