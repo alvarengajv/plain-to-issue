@@ -1,11 +1,11 @@
 ---
 name: plain-to-issue
-description: Turns a request described in everyday, non-technical words into a precise GitHub issue and creates it. Rewrites the request with the correct terms, asks the user about every ambiguity before creating it, and does not teach vocabulary or implement anything. Use when the user describes a bug, change or idea loosely and wants it as a ticket or issue ("open an issue for this", "cria uma issue", "monta um ticket", "abre um chamado pro GitHub"), or invokes plain-to-issue.
+description: Turns a request described in everyday, non-technical words into a precise GitHub issue that a coding agent can resolve, and creates it. Rewrites the request with the correct terms, asks the user about every ambiguity before creating it, and does not teach vocabulary or implement anything. Use when the user describes a bug, change or idea loosely and wants it as a ticket or issue ("open an issue for this", "cria uma issue", "monta um ticket", "abre um chamado pro GitHub"), or invokes plain-to-issue.
 ---
 
 # Plain to issue
 
-Take what the user said in their own words and file the GitHub issue an experienced developer on that project would have written.
+Take what the user said in their own words and file a precise GitHub issue that a coding agent can pick up and resolve on its own.
 
 - **Rewrite, don't teach.** No glossary, no "this is called X". The right terms just appear in the issue.
 - **Same request, better words.** Don't add features, requirements or a solution the user didn't ask for.
@@ -43,17 +43,27 @@ Don't ask what you can find out by looking, such as which file it lives in, or w
 
 ## 3. Write the issue
 
-Follow the repository's template if it has one. Otherwise use only the sections that have real content:
+Write it so a coding agent that has only the repository and this issue can finish the work without asking anything. It must also read well for a person.
 
-**Bug:** what happens, what should happen, steps to reproduce.
-**Change or feature:** what is needed and why, current behavior, expected behavior.
-**Both:** acceptance criteria, as a short checklist of results someone can observe.
+Follow the repository's template if it has one, and fit what is below into it. Otherwise use these sections, leaving out any without real content:
+
+1. **Goal:** what is needed, and why if the user said why.
+2. **Current behavior** and **expected behavior.** For a bug, also the steps to reproduce.
+3. **Where to look:** the files and functions involved, each with what it does today in a few words. Use paths from the repository root plus the function or component name, since line numbers go stale. Include an existing piece of code that already does something similar, if there is one to follow.
+4. **Constraints:** what must keep working, and project rules that apply here (from `CLAUDE.md`, `AGENTS.md`, contributing docs). Name what is out of scope if an agent could plausibly stray into it.
+5. **Acceptance criteria:** a checklist where each item is one result that can be checked as true or false. Exact texts, values and limits, not "works well" or "is fast".
+6. **How to verify:** the project's real test and check commands, found in its files, and what to do in the product to see the result. Say which behavior needs a new test if the project has tests for that area.
+
+Rules:
 
 - **Title:** the specific problem or outcome, in under about 70 characters. "Cart total ignores coupon after quantity change", not "Fix cart".
 - **Language:** the one used in the repository's issues. If there are none, the user's.
-- **Facts only.** Don't invent steps, numbers, causes, devices or a reason. Leave out a section rather than fill it with guesses. Keep what the user reported apart from what you confirmed in the code, and link the relevant files if you found them.
+- **Self-contained.** No "as discussed" or "the screen from before". Put every answer the user gave into the sections above. Describe what matters in a screenshot in text.
+- **Starting points, not a solution.** Say where the behavior lives and what must be true at the end. Leave how to build it to whoever does it, unless the user chose a way.
+- **Facts only.** Don't invent steps, numbers, causes, commands or a reason. Open each file you cite. Keep what the user reported apart from what you confirmed in the code, and mark a suspected cause as unconfirmed.
+- **Short.** Every line should change what the agent does. A text fix needs a few lines, not every section.
 - **Original request:** end with the user's own words, quoted, so a wrong rewrite can be spotted. Remove passwords, tokens, personal data and customer names, here and everywhere else in the issue.
-- **One issue per piece of work.** If the user described things that can be done and closed separately, file one for each.
+- **One issue per piece of work.** If the user described things that can be done and closed separately, file one for each. If one depends on another, create that one first and link it.
 
 ## 4. Create it
 
